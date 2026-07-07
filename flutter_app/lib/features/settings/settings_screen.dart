@@ -61,7 +61,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   Future<void> _logout() async {
     await ref.read(authRepositoryProvider).logout();
-    if (mounted) context.go('/login');
+    if (!mounted) return;
+    context.go('/login');
   }
 
   @override
@@ -116,10 +117,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             await ref.read(tasksProvider.notifier).refresh();
             await ref.read(habitsProvider.notifier).refresh();
             await ref.read(categoriesProvider.notifier).refresh();
-            if (mounted) {
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(const SnackBar(content: Text('Synced')));
-            }
+            if (!mounted) return;
+            ScaffoldMessenger.of(context)
+                .showSnackBar(const SnackBar(content: Text('Synced')));
           }),
           _tile(Icons.file_download_outlined, 'Export JSON backup', _exportJson),
           _tile(Icons.table_chart_outlined, 'Export tasks CSV', _exportCsv),
@@ -136,7 +136,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   Widget _pill(String text, Color c) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-    decoration: BoxDecoration(color: c.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(999)),
+    decoration: BoxDecoration(color: c.withOpacity(0.2), borderRadius: BorderRadius.circular(999)),
     child: Text(text, style: TextStyle(color: c, fontSize: 11, fontWeight: FontWeight.w700)),
   );
 

@@ -38,7 +38,7 @@ class MainScaffold extends StatelessWidget {
         selectedIndex: idx,
         onDestinationSelected: (i) => context.go(_tabs[i].path),
         backgroundColor: AppColors.surfaceDark,
-        indicatorColor: AppColors.primary.withValues(alpha: 0.25),
+        indicatorColor: AppColors.primary.withOpacity(0.25),
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         destinations: _tabs
             .map((t) => NavigationDestination(

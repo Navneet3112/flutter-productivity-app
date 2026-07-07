@@ -136,7 +136,7 @@ class _ProgressCard extends StatelessWidget {
           colors: [AppColors.primary, AppColors.secondary],
           begin: Alignment.topLeft, end: Alignment.bottomRight,
         ),
-        boxShadow: [BoxShadow(color: AppColors.primary.withValues(alpha: 0.28),
+        boxShadow: [BoxShadow(color: AppColors.primary.withOpacity(0.28),
             blurRadius: 24, offset: const Offset(0, 12))],
       ),
       child: Row(
@@ -207,7 +207,7 @@ class _QuickActions extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(20),
                 color: AppColors.cardDark,
-                border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
+                border: Border.all(color: Colors.white.withOpacity(0.05)),
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -322,7 +322,7 @@ class _HabitTile extends ConsumerWidget {
         children: [
           Container(
             width: 36, height: 36,
-            decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.2),
+            decoration: BoxDecoration(color: AppColors.primary.withOpacity(0.2),
                 borderRadius: BorderRadius.circular(12)),
             child: const Icon(Icons.check_circle_outline, color: AppColors.primary),
           ),

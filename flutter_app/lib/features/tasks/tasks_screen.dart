@@ -230,7 +230,7 @@ class _TaskRow extends ConsumerWidget {
                         fontSize: 12)),
               ...task.tags.take(3).map((t) => Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                    decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.15),
+                    decoration: BoxDecoration(color: AppColors.primary.withOpacity(0.15),
                         borderRadius: BorderRadius.circular(999)),
                     child: Text('#$t', style: const TextStyle(fontSize: 11, color: AppColors.glow)),
                   )),

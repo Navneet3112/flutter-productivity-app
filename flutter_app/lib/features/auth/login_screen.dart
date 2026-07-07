@@ -22,10 +22,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     try {
       await ref.read(authRepositoryProvider)
           .login(_email.text.trim(), _password.text);
-      if (mounted) context.go('/home');
+      if (!mounted) return;
+      context.go('/home');
     } on DioException catch (e) {
+      if (!mounted) return;
       setState(() => _error = e.response?.data['detail']?.toString() ?? 'Login failed');
     } catch (e) {
+      if (!mounted) return;
       setState(() => _error = 'Network error — check your connection');
     } finally {
       if (mounted) setState(() => _loading = false);

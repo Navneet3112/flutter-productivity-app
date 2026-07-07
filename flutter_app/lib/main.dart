@@ -13,6 +13,22 @@ import 'core/notifications/notification_service.dart';
 import 'core/widgets/widget_sync.dart';
 import 'core/providers.dart';
 
+/// Background handler for taps on widget buttons.
+/// The Kotlin `FlowWidgetProvider` sends broadcasts with URIs like `flow://refresh`.
+@pragma('vm:entry-point')
+Future<void> homeWidgetBackgroundCallback(Uri? uri) async {
+  if (uri == null) return;
+  // We can't touch UI from a background isolate, but we can update the widget
+  // data based on what's already in Hive.
+  await Hive.initFlutter();
+  await LocalStore.instance.init();
+  await HomeWidget.saveWidgetData<String>('last_refresh', DateTime.now().toIso8601String());
+  await HomeWidget.updateWidget(
+    name: 'FlowWidgetProvider',
+    androidName: 'FlowWidgetProvider',
+  );
+}
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
@@ -24,8 +40,9 @@ Future<void> main() async {
   await LocalStore.instance.init();
   await NotificationService.instance.init();
 
-  // Advertise the widget provider package to home_widget.
-  await HomeWidget.setAppGroupId('group.com.flow.productivity');
+  // Register the widget interactivity callback (runs in a background isolate
+  // when the user taps a widget button).
+  HomeWidget.registerInteractivityCallback(homeWidgetBackgroundCallback);
 
   runApp(const ProviderScope(child: FlowApp()));
 }

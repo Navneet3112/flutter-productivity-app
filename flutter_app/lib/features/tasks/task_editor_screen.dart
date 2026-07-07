@@ -64,6 +64,7 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
     setState(() => _aiBusy = true);
     try {
       final res = await ref.read(taskRepositoryProvider).parseNlp(_nlpCtrl.text.trim());
+      if (!mounted) return;
       setState(() {
         _titleCtrl.text = res['title'] ?? _nlpCtrl.text;
         _task.title = _titleCtrl.text;
@@ -73,10 +74,9 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
         _task.dueTime = res['due_time'];
       });
     } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text('AI parse failed — try again when online')));
-      }
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('AI parse failed — try again when online')));
     } finally {
       if (mounted) setState(() => _aiBusy = false);
     }
@@ -87,6 +87,7 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
     try {
       final subs = await ref.read(taskRepositoryProvider)
           .breakdown(_titleCtrl.text.trim(), _descCtrl.text.trim());
+      if (!mounted) return;
       setState(() {
         _task.subtasks = [
           for (var i = 0; i < subs.length; i++) Subtask(title: subs[i], order: i)
@@ -114,7 +115,8 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
         when: _task.reminderAt!,
       );
     }
-    if (mounted) context.pop();
+    if (!mounted) return;
+    context.pop();
   }
 
   @override
@@ -129,7 +131,8 @@ class _TaskEditorScreenState extends ConsumerState<TaskEditorScreen> {
                 icon: const Icon(Icons.delete_outline),
                 onPressed: () async {
                   await ref.read(tasksProvider.notifier).remove(_task.id);
-                  if (mounted) context.pop();
+                  if (!mounted) return;
+                  context.pop();
                 }),
           TextButton(onPressed: _save, child: const Text('Save')),
         ],

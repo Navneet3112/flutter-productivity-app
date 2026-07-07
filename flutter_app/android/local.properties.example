@@ -1,0 +1,7 @@
+# Copy this file to `android/local.properties` and fill in your Flutter SDK path.
+# `flutter run` and Android Studio auto-generate this file when opening the project.
+sdk.dir=/path/to/Android/Sdk
+flutter.sdk=/path/to/flutter
+flutter.buildMode=debug
+flutter.versionName=1.0.0
+flutter.versionCode=1

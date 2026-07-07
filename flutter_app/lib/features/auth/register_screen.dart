@@ -27,10 +27,13 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     try {
       await ref.read(authRepositoryProvider)
           .register(_email.text.trim(), _password.text, _name.text.trim());
-      if (mounted) context.go('/home');
+      if (!mounted) return;
+      context.go('/home');
     } on DioException catch (e) {
+      if (!mounted) return;
       setState(() => _error = e.response?.data['detail']?.toString() ?? 'Registration failed');
     } catch (_) {
+      if (!mounted) return;
       setState(() => _error = 'Network error');
     } finally {
       if (mounted) setState(() => _loading = false);

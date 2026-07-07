@@ -105,7 +105,8 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
                     task.completedAt = DateTime.now().toUtc();
                   }
                   await ref.read(tasksProvider.notifier).upsert(task);
-                  if (mounted) context.pop();
+                  if (!mounted) return;
+                  context.pop();
                 },
                 icon: const Icon(Icons.check),
                 label: Text(task.isCompleted ? 'Mark uncompleted' : 'Complete task'),

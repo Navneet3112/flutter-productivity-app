@@ -104,7 +104,7 @@ class _HabitCard extends ConsumerWidget {
               Container(
                 width: 44, height: 44,
                 decoration: BoxDecoration(
-                    color: AppColors.primary.withValues(alpha: 0.2),
+                    color: AppColors.primary.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(14)),
                 child: const Icon(Icons.check_circle_outline, color: AppColors.primary),
               ),
@@ -147,7 +147,7 @@ class _HabitCard extends ConsumerWidget {
                 margin: const EdgeInsets.all(2),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(4),
-                  color: has ? AppColors.primary : Colors.white.withValues(alpha: 0.05),
+                  color: has ? AppColors.primary : Colors.white.withOpacity(0.05),
                 ),
               );
             }),

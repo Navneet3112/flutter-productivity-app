@@ -34,7 +34,7 @@ class EisenhowerScreen extends ConsumerWidget {
           margin: const EdgeInsets.all(6),
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: cand.isNotEmpty ? color.withValues(alpha: 0.2) : AppColors.cardDark,
+            color: cand.isNotEmpty ? color.withOpacity(0.2) : AppColors.cardDark,
             border: Border.all(color: color, width: 1.5),
             borderRadius: BorderRadius.circular(18),
           ),
@@ -123,7 +123,7 @@ class EisenhowerScreen extends ConsumerWidget {
         onTap: () => context.push('/task/${t.id}'),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-          decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.06),
+          decoration: BoxDecoration(color: Colors.white.withOpacity(0.06),
               borderRadius: BorderRadius.circular(10)),
           child: Text(t.title, maxLines: 2, overflow: TextOverflow.ellipsis,
               style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
