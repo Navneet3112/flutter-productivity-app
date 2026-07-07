@@ -1,0 +1,76 @@
+name: flow
+description: "Flow — A premium daily productivity & task management app."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+  flutter: ">=3.24.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State management
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+
+  # Routing
+  go_router: ^14.2.7
+
+  # Networking
+  dio: ^5.7.0
+  connectivity_plus: ^6.0.5
+
+  # Local storage
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  flutter_secure_storage: ^9.2.2
+  shared_preferences: ^2.3.2
+
+  # Notifications
+  flutter_local_notifications: ^17.2.3
+  timezone: ^0.9.4
+
+  # Android home widget
+  home_widget: ^0.6.0
+
+  # Design
+  google_fonts: ^6.2.1
+  dynamic_color: ^1.7.0
+  flutter_animate: ^4.5.0
+  fl_chart: ^0.68.0
+  percent_indicator: ^4.2.3
+  flutter_svg: ^2.0.10+1
+  cached_network_image: ^3.4.1
+  intl: ^0.19.0
+
+  # Utility
+  uuid: ^4.4.2
+  collection: ^1.18.0
+  equatable: ^2.0.5
+  logger: ^2.4.0
+
+  # File/PDF export
+  path_provider: ^2.1.4
+  share_plus: ^10.0.2
+  csv: ^6.0.0
+
+  # Rich text notes editor
+  flutter_quill: ^10.6.0
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  hive_generator: ^2.0.1
+  build_runner: ^2.4.13
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icons/
